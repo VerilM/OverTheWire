@@ -92,3 +92,16 @@ eg like lava/fire/cactus in minecraft to discard useless items
 ```
 find / -type f -owner bandit7 -group bandit6 -size 33c 2>/dev/null
 ```
+
+### <ins>Level 8:</ins>
+
+Find flag next to the word 'millionth'
+
+USE GREP TO FILTER TEXT IN FILES!!!
+```
+grep '<target>' fileName
+```
+Solution:
+```
+grep 'millionth' data.txt
+```
