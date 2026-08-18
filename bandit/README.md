@@ -58,7 +58,7 @@ file ./*
 ### <ins>Level 6:</ins>
 
 Use find with appropriate flags 
--size __ = for file size (see man pages for size type)
+-size __ = for file size (see man pages for size type, eg c = bytes)   
 ! = Negate bash statement, eg. ! -executable
 
 NOTE:
@@ -75,14 +75,20 @@ find . -size 1033c ! -executable -exec file {} \; | grep "ASCII"
 
 ### <ins>Level 7:</ins>
 
-Use find with wi
+Use find for user, group and type  
+-user = for user name that owns the file
+-group = for group name that owns the file
+-type = the type of file to search for (RTFM, eg f for file)
 
 NOTE:
-Redirection chars:
+1. Redirection chars:
+'>' ovewrite
+'>>' append
+'2>' overwrite to stderr
+'2>>' append to stderr
+
+/dev/null = developer's trash can anythind redirected here is automatically deleted  
+eg like lava/fire/cactus in minecraft to discard useless items  
 ```
-find ___ -exec [command] {} \;
-```
-Solution:
-```
-find . -size 1033c ! -executable -exec file {} \; | grep "ASCII"
+find / -type f -owner bandit7 -group bandit6 -size 33c 2>/dev/null
 ```
