@@ -57,10 +57,32 @@ file ./*
 
 ### <ins>Level 6:</ins>
 
-Use find with with appropriate flags 
+Use find with appropriate flags 
 -size __ = for file size (see man pages for size type)
-Negate bash statement with ! 
-! -executable
+! = Negate bash statement, eg. ! -executable
+
+NOTE:
+-exec = allows us to execute another command based on results of find
+{} = placeholder for file path found by find
+\; = terminator where -exec command ends
 ```
-find . -size 1033c ! -executable
+find ___ -exec [command] {} \;
+```
+Solution:
+```
+find . -size 1033c ! -executable -exec file {} \; | grep "ASCII"
+```
+
+### <ins>Level 7:</ins>
+
+Use find with wi
+
+NOTE:
+Redirection chars:
+```
+find ___ -exec [command] {} \;
+```
+Solution:
+```
+find . -size 1033c ! -executable -exec file {} \; | grep "ASCII"
 ```
