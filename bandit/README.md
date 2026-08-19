@@ -135,3 +135,17 @@ It can decode and encode text from/to base64 RTFM for right flag
 base64 -d data.txt
 ```
 
+### <ins>Level 12:</ins>
+
+Flag is encoded using ROT13
+Use tr command:
+tr is the translate command that translates a stirng of chars based on a pattern/rule we specify 
+NOTE: Usually PIPE | data to tr
+
+ROT13: cipher that shift all letters in alphabet by 13 chars (Ceaser Cipher type shi)
+OG (A-Z): A B C D E F G H I J K L M | N O P Q R S T U V W X Y Z
+ROTATED (N-ZA-M): N O P Q R S T U V W X Y Z | A B C D E F G H I J K L M (Pay attention to how the pattern is defined here)
+similar for lower case
+```
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+```
