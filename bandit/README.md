@@ -115,3 +115,12 @@ NOTE: Must always use SORT with uniq, pipe it :)
 ```
 sort data.txt | uniq -u
 ```
+
+### <ins>Level 10:</ins>
+
+Flag is one of the lines of human readable text and is preceeded by one or more =
+Use strings command: 
+It extracts all lines of human readable lines/sequence of chars from the specified file 
+```
+strings data.txt | grep '='
+
