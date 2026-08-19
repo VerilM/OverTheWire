@@ -105,3 +105,13 @@ Solution:
 ```
 grep 'millionth' data.txt
 ```
+
+### <ins>Level 9:</ins>
+
+Password is a line of text that only occurs once
+ie UNIQUE 
+Hence use uniq command which can return return repeated or unique lines of text (Flag: -u) 
+NOTE: Must always use SORT with uniq, pipe it :)
+```
+sort data.txt | uniq -u
+```
