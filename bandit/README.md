@@ -123,4 +123,15 @@ Use strings command:
 It extracts all lines of human readable lines/sequence of chars from the specified file 
 ```
 strings data.txt | grep '='
+```
+
+### <ins>Level 11:</ins>
+
+Flag is stored in a file that is encoded in base64
+Hence use base64 command:
+It can decode and encode text from/to base64 RTFM for right flag 
+-d decodes bade64
+```
+base64 -d data.txt
+```
 
