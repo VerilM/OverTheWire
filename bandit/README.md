@@ -197,7 +197,7 @@ bzip2 -d out.bz2 | file -
 tar -xf out.tar (optional -C ./output_file) | file -
 ```
 
-### <ins>Level 13:</ins>
+### <ins>Level 14:</ins>
 
 The password for level 14 is in /etc/bandit_pass/bandit14 which is can only be accessed by user bandit 14    
 Currently we are bandit13 but we given the ssh private key for bandit14 must use this to login  
