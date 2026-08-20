@@ -166,3 +166,34 @@ NOTE: How to identify ROTX
 
 ### <ins>Level 13:</ins>
 
+Extract password from a hexdump of data that was compressed multiple times.  
+Important commands:  
+xxd - used to make a hex dump or reverse a hex dump  
+gzip - compress and decompress files using Limpel-Ziv coding  
+bzip2 - compress and decompress files using Huffman coding  
+tar - used to create and extract archives  
+file - used to determine file type  
+
+Note this was someehat long process that included the following  
+1. file ___ the resulting output file to see the type of compression/archive  
+2. cp the output file so it has the correct file extension (gzip = .gz, bzip2 = bz2, tar = .tar)  
+3. decompress (-d) or extract (-x) the file   
+4. repeat  
+NB PIPE TO | file - to see the file type before decompressing/extracting to see the correct extension  
+
+Commands:
+```
+xxd -r hexdump.txt | file -
+```
+```
+gzip -d out.gz
+```
+```
+bzip2 -d out.bz2
+```
+```
+tar -xf out.tar (optional -C ./output_file)
+```
+
+
+
