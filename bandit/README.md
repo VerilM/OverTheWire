@@ -179,21 +179,49 @@ Note this was someehat long process that included the following
 2. cp the output file so it has the correct file extension (gzip = .gz, bzip2 = bz2, tar = .tar)  
 3. decompress (-d) or extract (-x) the file   
 4. repeat  
-NB PIPE TO | file - to see the file type before decompressing/extracting to see the correct extension  
+
+NB ALWAYS PIPE TO | file - to see the file type before decompressing/extracting to see the correct extension    
+Recall: - is the stdin stream  
 
 Commands:
 ```
 xxd -r hexdump.txt | file -
 ```
 ```
-gzip -d out.gz
+gzip -d out.gz | file -
 ```
 ```
-bzip2 -d out.bz2
+bzip2 -d out.bz2 | file -
 ```
 ```
-tar -xf out.tar (optional -C ./output_file)
+tar -xf out.tar (optional -C ./output_file) | file -
 ```
+
+### <ins>Level 13:</ins>
+
+The password for level 14 is in /etc/bandit_pass/bandit14 which is can only be accessed by user bandit 14    
+Currently we are bandit13 but we given the ssh private key for bandit14 must use this to login  
+Important commands:  
+scp = Openssh secure copy file to specified target to my local machine  
+ssh = to securely login to remote machine   
+
+Steps:  
+1. First scp the sshkey.private to my laptop  
+scp -P port_no remote_user@remote_host:/path_to_target /path_to_destination  
+2. Then login to bandit 14 using the private key  
+ssh -p port_no -i /path_to_private_key remote_user@remote_host  
+
+Note: when using private key we dont need to enter password  
+
+Soln:
+```
+scp -P 2220 bandit13@bandit.labs.overthewire.org:~/sshkey.private ./
+```
+```
+ssh -p 2220 -i ~/Projects/OTW/bandit/sshkey.private bandit14@bandit.labs.overthewire.org
+```
+
+
 
 
 
