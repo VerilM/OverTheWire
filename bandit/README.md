@@ -18,6 +18,8 @@ cat file_name
 
 Displaying "-" file
 Usually "-" means to read input from stdin 
+
+NOTE: ./ refers to curr working directory
 ```
 cat ./-
 ```
@@ -47,7 +49,8 @@ Checking multiple files for password
 cat ./inhere/-file0{0..9}
 ```
 That was BAAAAAAAAAD  
-Rather use file command: It tells us the type of data contianed INSIDE a file    
+Rather use file command: 
+It reads the specified file/s and reports the type of data contained INSIDE each file    
 Human Readable = "ASCII text"   
 Other examples include "ELF", "Perl script", "data", etc  
 ```
@@ -118,22 +121,28 @@ sort data.txt | uniq -u
 
 ### <ins>Level 10:</ins>
 
-Flag is one of the lines of human readable text and is preceeded by one or more =
-Use strings command: 
-It extracts all lines of human readable lines/sequence of chars from the specified file 
+Flag is one of the lines of human readable text and is preceeded by one or more =  
+Use strings command:  
+Searches all the lines in a file and returns all the human readable sequences of chars from the specified file  
 ```
 strings data.txt | grep '='
 ```
 
 ### <ins>Level 11:</ins>
 
-Flag is stored in a file that is encoded in base64
-Hence use base64 command:
-It can decode and encode text from/to base64 RTFM for right flag 
--d decodes bade64
+Flag is stored in a file that is encoded in base64  
+Hence use base64 command:  
+It can decode and encode text from/to base64 RTFM for right flag  
+-d decodes bade64  
 ```
 base64 -d data.txt
 ```
+
+NOTE: How to identify Base64?
+- stucture: homogenous blob
+- chars: uppercase, lowercase, numbers, +, /
+- lenght: multiple 4
+- ends with =, == (for padding)
 
 ### <ins>Level 12:</ins>
 
@@ -149,3 +158,11 @@ similar for lower case
 ```
 cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 ```
+
+NOTE: How to identify ROTX
+- structure: spaces, punctuation remain the same
+- chars: capital letters stay in same location
+- length: remains the same
+
+### <ins>Level 13:</ins>
+
