@@ -221,7 +221,32 @@ scp -P 2220 bandit13@bandit.labs.overthewire.org:~/sshkey.private ./
 ssh -p 2220 -i ~/Projects/OTW/bandit/sshkey.private bandit14@bandit.labs.overthewire.org
 ```
 
+### <ins>Level 15:</ins>
 
+Ok this was very cool  
+Get flag by submitting the current levels password to local host on port 30000  
 
+NOTE: local host = 127.0.0.1  
 
+Command: nc (netcat) - mimics both TCP & UDP
+- can create a server that listens 
+- can also act as client that sends requests
 
+1. Listen Mode: Create server that listens
+- IP address (OPTIONAL), nc listens for connection on that specific host ONLY
+- Which port to listen on  
+```
+nc -l 192.168.0.1 8080
+```
+
+2. Connect Mode: Act a client to connect to a particular server
+- Server's IP address
+- Which Port to connect to 
+```
+nc example.com 80
+```
+
+Solution:
+```
+nc 127.0.0.1 30000
+```
