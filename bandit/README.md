@@ -276,4 +276,33 @@ openssl s_client -connect localhost:30001
 NOTE:
 - BOTH CONNECT USING SSL/TLS PROTOCOLS
 - ncat ONLY mimics the exchange of data over networks and is very basic
-- openssl s_client -connect provides DETAILED DIAGNOSTICS of the networks connections, ceritificates and cryptographic configs
+- openssl s_client -connect provides DETAILED DIAGNOSTICS of the networks connections, ceritificates and cryptographic configs  
+
+### <ins>Level 17:</ins>
+
+MORE COOL STUFF !!! PORT SCANNING ;)
+Submit flag to correct port on local host, port range 31000 to 32000  
+First find which ports have servers LISTENING on them and secondly it must SPEAK SSL/TLS  
+Which port is the right one?  
+ANS: use port scanner like (the goat) nmap  
+- Listening: nmap state = open  
+- Speaks: nmap service = ___   
+
+Important nmap flags:
+-p: specify port range using -  
+-sV: tells nmap to check each ports Service Version, ie what service the server at that port is running  
+
+Steps:
+1. Use nmap to identify the posible port
+2. Use ncat/openssl to submit request
+
+Solution:
+```
+nmap -sV -p 31000-32000 127.0.0.1
+```
+```
+ncat --ssl 127.0.0.1 31790
+```
+
+Note: returns private key copy paste into sshkey17.private and chmod permissions  
+
