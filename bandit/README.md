@@ -232,6 +232,8 @@ Command: nc (netcat) - mimics both TCP & UDP
 - can create a server that listens 
 - can also act as client that sends requests
 
+OR USE openssl s_client:
+
 1. Listen Mode: Create server that listens
 - IP address (OPTIONAL), nc listens for connection on that specific host ONLY
 - Which port to listen on  
@@ -246,7 +248,32 @@ nc -l 192.168.0.1 8080
 nc example.com 80
 ```
 
-Solution:
+Solutions:
 ```
 nc 127.0.0.1 30000
 ```
+```
+openssl s_client -connect 127.0.0.1:30000
+```
+
+### <ins>Level 16:</ins>
+
+Similar to previous level, send curr level flag to local host on port 30001 using SSL/TSL encryption
+Commands: 
+openssl s_client 
+ncat --ssl (just a beefier version of nc)
+
+Note: In both cases, each command implements TLS (Transport Layer Security) and (Secure Sockets Layer) to proide secure network connections  
+
+Solutions:
+```
+ncat --ssl 127.0.0.1 30001
+```
+```
+openssl s_client -connect localhost:30001
+```
+
+NOTE:
+- BOTH CONNECT USING SSL/TLS PROTOCOLS
+- ncat ONLY mimics the exchange of data over networks and is very basic
+- openssl s_client -connect provides DETAILED DIAGNOSTICS of the networks connections, ceritificates and cryptographic configs
