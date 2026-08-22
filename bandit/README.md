@@ -328,3 +328,18 @@ Solution:
 ssh -p 2220 bandit18@bandit.labs.overthewire.org cat readme
 ```
 
+### <ins>Level 19:</ins>
+
+setuid to access restricted directory  
+setuid/setgid (set user identity) flag is a special permission flag that replaces x:  
+```
+chmod u+s <filename>
+```
+When set on an executable file:  
+Any user able to execute the file will execute it with the privileges of the file's owner (not the user executing it)  
+
+Solution:
+```
+bandit20-do cat /etc/bandit_pass/bandit20
+```
+
