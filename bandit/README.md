@@ -306,3 +306,14 @@ ncat --ssl 127.0.0.1 31790
 
 Note: returns private key copy paste into sshkey17.private and chmod permissions  
 
+### <ins>Level 18:</ins>
+
+Finding one line difference btw 2 files  
+Command: diff  
+- Displays any differences btw 2 files 
+
+Solution:
+```
+diff password.old password.new
+```
+
