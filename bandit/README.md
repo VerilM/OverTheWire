@@ -317,3 +317,14 @@ Solution:
 diff password.old password.new
 ```
 
+### <ins>Level 18:</ins>
+
+.basrc logs you out when you try to ssh into bandit18, flag stored in file called readme
+ssh is VERY POWERFUL
+NOTE: ssh allows you to login remotely AND EXECUTE COMMANDS REMOTELY by adding them to END of ssh 
+
+Solution:
+```
+ssh -p 2220 bandit18@bandit.labs.overthewire.org cat readme
+```
+
