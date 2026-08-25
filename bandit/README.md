@@ -343,3 +343,40 @@ Solution:
 bandit20-do cat /etc/bandit_pass/bandit20
 ```
 
+### <ins>Level 19:</ins>
+
+Ok this one is a doozy  
+So given a setuid file that does the following:
+- CONNECTS to local host on the port specified, ie it acts as a CLIENT
+- Then reads a line of text from the connection checks prev level password if correct returns next password
+
+What we got to do:
+- Create a server that LISTENS (-l) on a particular port 
+- Server must then send the password to the client, ie setuid client
+- This is done because the setuid has the correct privileges to check if the password received is correct 
+- Recall setuid has access to the next password stored in root dir 
+- The setuid will then return the next password if received is correct
+
+How?  
+We need to create a server that runs in background *cough cough deamons*
+Cuz Linux is amazing we can use JOBS!!! 
+
+Jobs Theory:
+- Any process that is currently running is known as a job
+- Jobs can run in both the foreground and background
+- By defualt they run in foreground and we cant interact with the shell until this particular job is complete
+- To create a job that runs in the background end the command with '&'
+- When jobs run in the background we can still interact with the terminal while the job runs in well the background
+
+Steps:
+1. Create a server on a specific port and preload the message the server should send by piping it with echo
+2. Run the setuid
+
+```
+echo -n '4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA' | nc -l -p 3000 &
+./suconnect 3000
+```
+Note:  
+-n removes newline char in echo  
+-l creates listening server  
+-p create on which port no  
