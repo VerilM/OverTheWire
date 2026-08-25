@@ -343,7 +343,7 @@ Solution:
 bandit20-do cat /etc/bandit_pass/bandit20
 ```
 
-### <ins>Level 19:</ins>
+### <ins>Level 20:</ins>
 
 Ok this one is a doozy  
 So given a setuid file that does the following:
@@ -380,3 +380,5 @@ Note:
 -n removes newline char in echo  
 -l creates listening server  
 -p create on which port no  
+
+### <ins>Level 21:</ins>
