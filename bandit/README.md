@@ -382,3 +382,57 @@ Note:
 -p create on which port no  
 
 ### <ins>Level 21:</ins>
+
+CRON!!!! CRONY RETURNS???  
+What is cron?  
+- Cron is a daemon, ie program that runs in background without the user explicitly controlling it 
+- It is a time based job scheduler 
+- Scheduled job = cron job
+- Used to automate (schedule) repetitive tasks
+- daemons name originates from titan of time Chronos
+
+How to do it?
+- Use crontab, ie cron table
+- Crontab allows us to create textfile in which we specify the actions to automate
+- cron is the daemon, ie engine that executes jobs in backgroud
+- crontab is the specific checklist/sechedule that tell what cron to do
+
+Where? Two main locations:
+1. Personal crontabs are stored in: /var/spool/cron/crontabs/<username>
+- Belongs to a specific user
+2. System wide crontabs are stored in: /etc/cron.d
+- used by various software packages, applications or root admin
+
+Contents of crontab:  
+- Every line = Single Scheduled Task (cron job)
+- Divided into 2 parts:
+1. Time schedule - asterisks or numbers
+2. Command to be executed 
+eg.  
+```
+  * * * * * <command to execute>
+# | | | | |
+# | | | | day of the week (0–6) (Sunday to Saturday; 
+# | | | month (1–12)             7 is also Sunday on some systems)
+# | | day of the month (1–31)
+# | hour (0–23)
+# minute (0–59)
+```
+
+Solution:
+```
+cat /etc/cron.d/cronjob_bandit22
+cat /usr/bin/cronjob_bandit22.sh
+cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+```
+Note:
+1. View the contents of crontab for bandit22
+2. Read the script that the crontab executes cronjob_bandit22.sh
+3. The script creates file in tmp to store flag
+
+CHMOD:
+- 3 digits = 1st -> User, 2nd -> Group, 3rd -> Other
+- Each digit is sum of permission values:
+- 4 = Read, 2 = Write, 1 = execute 
+eg. chmod 644 
+1. User: 6 = 4+2 -> Read and write permissions granted 
