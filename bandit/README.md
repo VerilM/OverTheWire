@@ -436,3 +436,43 @@ CHMOD:
 - 4 = Read, 2 = Write, 1 = execute 
 eg. chmod 644 
 1. User: 6 = 4+2 -> Read and write permissions granted 
+
+### <ins>Level 21:</ins>
+
+Ok have to look inside /etc/cron.d again:  
+1. Read the crontab for cronjob_bandit23
+2. Read the script that is being executed, ie crontab_job23.sh  
+```
+#!/bin/bash
+
+myname=$(whoami)
+mytarget=$(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+
+echo "Copying passwordfile /etc/bandit_pass/$myname to /tmp/$mytarget"
+
+cat /etc/bandit_pass/$myname > /tmp/$mytarget
+```
+3. Hence the password is the stored in some file in /tmp/...
+
+Note:
+1. md5sum command:
+- Calculates and verifies 128-bit MD5 hashes
+- MD5 hash acts as a compact uniques digital fingerprint for a file
+- This hash is 32-character hexidecimal string representing the file's content
+2. cut command:
+- Used to extract a specific section from a line of a file or piped input
+- -d ' ' = delimiter is whitespace
+- -f 1 = specifies which field number to extract, ie extract field 1 
+
+Solution:
+```
+echo I am user bandit23 | md5sum | cut -d ' ' -f 1
+cat tmp/<copy hash produced from prev command>
+```
+OR use the followin script
+```
+#!/bin/bash
+
+target=$(echo I am user bandit23 | md5sum | cut -d ' ' -f 1)
+cat /tmp/$target
+```
