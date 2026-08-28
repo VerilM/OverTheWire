@@ -469,10 +469,14 @@ Solution:
 echo I am user bandit23 | md5sum | cut -d ' ' -f 1
 cat tmp/<copy hash produced from prev command>
 ```
-OR use the followin script
+OR use the following script
 ```
 #!/bin/bash
 
 target=$(echo I am user bandit23 | md5sum | cut -d ' ' -f 1)
 cat /tmp/$target
 ```
+NB: $(...)
+- Allows us to store the ouput/results of commands in a variable
+- Without the results are displayed in the terminal 
+- Result of echo ... | md5sum | cut ... is stored into target
