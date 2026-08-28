@@ -317,7 +317,7 @@ Solution:
 diff password.old password.new
 ```
 
-### <ins>Level 18:</ins>
+### <ins>Level 19:</ins>
 
 .basrc logs you out when you try to ssh into bandit18, flag stored in file called readme
 ssh is VERY POWERFUL
@@ -328,7 +328,7 @@ Solution:
 ssh -p 2220 bandit18@bandit.labs.overthewire.org cat readme
 ```
 
-### <ins>Level 19:</ins>
+### <ins>Level 20:</ins>
 
 setuid to access restricted directory  
 setuid/setgid (set user identity) flag is a special permission flag that replaces x:  
@@ -343,7 +343,7 @@ Solution:
 bandit20-do cat /etc/bandit_pass/bandit20
 ```
 
-### <ins>Level 20:</ins>
+### <ins>Level 21:</ins>
 
 Ok this one is a doozy  
 So given a setuid file that does the following:
@@ -381,7 +381,7 @@ Note:
 -l creates listening server  
 -p create on which port no  
 
-### <ins>Level 21:</ins>
+### <ins>Level 22:</ins>
 
 CRON!!!! CRONY RETURNS???  
 What is cron?  
@@ -437,7 +437,7 @@ CHMOD:
 eg. chmod 644 
 1. User: 6 = 4+2 -> Read and write permissions granted 
 
-### <ins>Level 21:</ins>
+### <ins>Level 23:</ins>
 
 Ok have to look inside /etc/cron.d again:  
 1. Read the crontab for cronjob_bandit23
@@ -480,3 +480,5 @@ NB: $(...)
 - Allows us to store the ouput/results of commands in a variable
 - Without the results are displayed in the terminal 
 - Result of echo ... | md5sum | cut ... is stored into target
+
+### <ins>Level 24:</ins>
