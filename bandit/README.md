@@ -427,7 +427,7 @@ cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
 ```
 Note:
 1. View the contents of crontab for bandit22
-2. Read the script that the crontab executes cronjob_bandit22.sh
+2. Read the script that the crontab executes - cronjob_bandit22.sh
 3. The script creates file in tmp to store flag
 
 CHMOD:
