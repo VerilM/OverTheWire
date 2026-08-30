@@ -383,6 +383,11 @@ Note:
 
 ### <ins>Level 22:</ins>
 
+MAIN IDEA:
+- Discover that one cron job stores the next flag in a specific folder on host
+- Read the script the cron job excutes to find where the falg is hidden 
+- Here the files name and path was explicitly staed in script making it very easy ;)
+
 CRON!!!! CRONY RETURNS???  
 What is cron?  
 - Cron is a daemon, ie program that runs in background without the user explicitly controlling it 
@@ -403,7 +408,7 @@ Where? Two main locations:
 2. System wide crontabs are stored in: /etc/cron.d
 - used by various software packages, applications or root admin
 
-Contents of crontab:  
+Contents of crontab: (FOR PERSONAL USER CRON TAB)  
 - Every line = Single Scheduled Task (cron job)
 - Divided into 2 parts:
 1. Time schedule - asterisks or numbers
@@ -419,6 +424,22 @@ eg.
 # minute (0–59)
 ```
 
+Contents of crontab: (FOR SYSTEM WIDE FILES)
+- Divided into 3 main parts:
+1. Time schedule - asterisks or numbers
+2. Username - defines the user context, eg what permissions the job executes with (very sneaky lots of possible shannigans!!!) 
+3. Command to be executed
+```
+* * * * * username command
+│ │ │ │ │    │
+│ │ │ │ │    └─ User context (e.g., bandit24)
+│ │ │ │ └────── Day of week (0 - 6)
+│ │ │ └──────── Month (1 - 12)
+│ │ └────────── Day of month (1 - 31)
+│ └──────────── Hour (0 - 23)
+└────────────── Minute (0 - 59)
+```
+
 Solution:
 ```
 cat /etc/cron.d/cronjob_bandit22
@@ -426,9 +447,10 @@ cat /usr/bin/cronjob_bandit22.sh
 cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
 ```
 Note:
-1. View the contents of crontab for bandit22
-2. Read the script that the crontab executes - cronjob_bandit22.sh
-3. The script creates file in tmp to store flag
+1. Identify all system wide crontabs in /etc/cron.d
+2. View the contents of the crontab for bandit22
+3. Read the script that the crontab executes - cronjob_bandit22.sh
+4. The script creates file in tmp to store flag
 
 CHMOD:
 - 3 digits = 1st -> User, 2nd -> Group, 3rd -> Other
@@ -438,6 +460,12 @@ eg. chmod 644
 1. User: 6 = 4+2 -> Read and write permissions granted 
 
 ### <ins>Level 23:</ins>
+
+MAIN IDEA:
+- Once again a cron job hides the next flag in file somewhere on the system
+- Read the script to identfy where it is hidden, this time the file path is not explicitly given
+- The script first creates a unique file name by encoding the user context name of the cronjob
+- So replicate the encoding to recreate the file name and path of where the next flag is stored, slightly harder   
 
 Ok have to look inside /etc/cron.d again:  
 1. Read the crontab for cronjob_bandit23
@@ -482,3 +510,51 @@ NB: $(...)
 - Result of echo ... | md5sum | cut ... is stored into target
 
 ### <ins>Level 24:</ins>
+
+MAIN IDEA:
+- Priviledge escalation (so cool)
+- Jobs under cronjob_bandit24 are executed using bandit24 user context
+- So if we can put a job or script in /var/spool/bandit24 it will execute with bandit24's permissions!!!
+- Hence we create a script that reads and stores the next flag from where all the flags are stored on the host, ie /etc/bandit_pass/bandit24
+
+Dang level 23 and 24 look so similar I almost skipped it...  
+Should not have read ahead lol     
+Very cool exploit we have to create a local job and put into /var/spool/cron/crontabs/<username> to carry out the job :)  
+
+Do the same as in level 22 & 23:
+1. Identify all system wide crontabs in /etc/cron.d
+2. View the contents of the crontab for cronjob_bandit24
+3. Read the script that the crontab executes cronjob_bandit24.sh
+
+```
+#!/bin/bash
+
+shopt -s nullglob
+
+myname=$(whoami)
+
+cd /var/spool/"$myname"/foo || exit
+echo "Executing and deleting all scripts in /var/spool/$myname/foo:"
+for i in * .*;
+do
+    if [ "$i" != "." ] && [ "$i" != ".." ];
+    then
+        echo "Handling $i"
+        owner="$(stat --format "%U" "./$i")"
+        if [ "${owner}" = "bandit23" ] && [ -f "$i" ]; then
+            timeout -s 9 60 "./$i"
+        fi
+        rm -rf "./$i"
+    fi
+done
+```
+Note: cronjob_bandit24.sh does...
+1. Executes any scripts in bandit24's /var/spool using bandit24's permissions
+2. Deletes the script after executing it 
+
+Solution: 
+1. Create a script to read and store the flag from /etc/bandit_pass/bandit24
+2. Copy it into var/spool/bandit24
+3. Read the results after a minute 
+
+
