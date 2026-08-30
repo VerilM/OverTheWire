@@ -587,6 +587,6 @@ bandit24_pass.sh Script:
 cat /etc/bandit_pass/bandit24 > /tmp/tmp.___/password
 ```
 
-### <ins>Level 24:</ins>
+### <ins>Level 25:</ins>
 
 
