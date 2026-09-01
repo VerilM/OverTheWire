@@ -614,3 +614,7 @@ Then call ncat and grep output:
 ```
 ncat 127.0.0.1 30002 < pass_list.txt | grep -v "Wrong"
 ```
+
+Side note:
+- Do this in a temporary directorey 
+- Use the 'mktemp -d' to create a temp dir in /tmp and cd into it
