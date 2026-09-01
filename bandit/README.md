@@ -252,6 +252,7 @@ Solutions:
 ```
 nc 127.0.0.1 30000
 ```
+OR
 ```
 openssl s_client -connect 127.0.0.1:30000
 ```
@@ -589,4 +590,27 @@ cat /etc/bandit_pass/bandit24 > /tmp/tmp.___/password
 
 ### <ins>Level 25:</ins>
 
+This level was SICK!!! (The brute force level)  
+Port 30002 on local host is listening for level 24's flag and a unqiue pin from 0000 .. 9999  
+Only way to get correct pass is to brute force
 
+Note on ncat:
+- ncat can pass a textfile as input when acting a client
+- The server will then read contents of the file line by line 
+
+Solution:
+1. Make a script that writes to a file all possible passwords
+2. Pass this file to ncat command and invert output so it only display the next flag
+
+bf.sh:  
+```
+#!/bin/bash
+
+for i in {0000..9999}; do 
+    echo hVQMk3lJNsmQ7VF3ubyrNNBom7BOgVXv $i >> pass_list.txt
+done
+```
+Then call ncat and grep output:  
+```
+ncat 127.0.0.1 30002 < pass_list.txt | grep -v "Wrong"
+```
