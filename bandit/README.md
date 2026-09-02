@@ -200,7 +200,7 @@ tar -xf out.tar (optional -C ./output_file) | file -
 ### <ins>Level 14:</ins>
 
 The password for level 14 is in /etc/bandit_pass/bandit14 which is can only be accessed by user bandit 14    
-Currently we are bandit13 but we given the ssh private key for bandit14 must use this to login  
+Currently we are bandit13 but we are given the ssh private key for bandit14 hence we must use this to login to bandit24   
 Important commands:  
 scp = Openssh secure copy file to specified target to my local machine  
 ssh = to securely login to remote machine   
