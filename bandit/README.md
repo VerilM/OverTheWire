@@ -512,6 +512,17 @@ NB: $(...)
 
 ### <ins>Level 24:</ins>
 
+Summary of Cron Jobs:
+- Task scheduler for linux
+- Automatically tells the computer to run a specific command/script at a specified time/interval
+- The system uses a background service called the cron daemon (crond)
+- This daemon constantly checks configuration files called crontab (cron tables) to see what task to do and when 
+
+NB Priviledge Escalation:
+- Cron jobs are prime targets for priviledge escaltion
+- Every cron job inherits the priveledges of the user who created it 
+- So if root created a cron job we've hit the jackpot !!!
+
 MAIN IDEA:
 - Priviledge escalation (so cool)
 - Jobs under cronjob_bandit24 are executed using bandit24 user context
